@@ -37,7 +37,7 @@ class Page(HTMLParser):
 def check(condition, message):
     if not condition: raise SystemExit('FAIL: ' + message)
 
-check(DOMAIN in {'muckorganics.com', 'ntisales.com'}, 'Unexpected publishing domain')
+check(DOMAIN == 'muckorganics.com', 'Unexpected publishing domain')
 source = (ROOT / 'index.html').read_text(encoding='utf-8')
 page = Page(source)
 check(source.lstrip().lower().startswith('<!doctype html>'), 'Missing HTML5 doctype')
