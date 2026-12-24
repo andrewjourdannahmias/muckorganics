@@ -3,6 +3,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import json
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -57,4 +58,11 @@ for link in page.links:
 urls = {n.text for n in ET.parse(ROOT / 'sitemap.xml').findall('.//{http://www.sitemaps.org/schemas/sitemap/0.9}loc')}
 check(urls == {BASE}, 'Sitemap must contain exactly the homepage')
 check('Sitemap: ' + BASE + 'sitemap.xml' in (ROOT / 'robots.txt').read_text(), 'Missing sitemap reference')
-print('PASS: metadata, JSON-LD syntax, local files and links, domain, sitemap and robots.txt')
+# Fonts are self-hosted so visitors' IP addresses are not sent to Google Fonts.
+font_css = ROOT / 'fonts' / 'fonts.css'
+font_files = re.findall(r"url\('([^']+)'\)", font_css.read_text(encoding='utf-8'))
+check(font_files and all((font_css.parent / f).is_file() for f in font_files), 'fonts/fonts.css points to a missing font file')
+check(re.search(r'^\s*cp -r --parents fonts _site/$', (ROOT / '.github/workflows/publish-pages.yml').read_text(), re.M), 'publish-pages.yml must publish the fonts folder')
+check('fonts.googleapis.com' not in source and 'fonts.gstatic.com' not in source, 'Load fonts from fonts/, not Google Fonts')
+check('fonts/fonts.css' in source, 'Missing self-hosted fonts stylesheet')
+print('PASS: metadata, JSON-LD syntax, local files and links, self-hosted fonts, domain, sitemap and robots.txt')
