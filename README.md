@@ -2,7 +2,7 @@
 
 ## What the owner needs to know
 
-The website runs on GitHub Pages. You do not need to run commands to keep it online.
+The live website at https://muckorganics.com/ is served through Cloudflare from a copy of this repository. Merging to `main` does not update the live site by itself; the served copy must be updated as well.
 The preview and validation commands are for whoever makes website changes.
 
 - Keep the domain registration renewed and account recovery details current.
@@ -29,7 +29,7 @@ robots.txt. GitHub Actions runs these checks on pull requests and pushes to main
 
 ### Publishing and maintenance
 
-GitHub Pages publishes the root of main at https://muckorganics.com/.
+GitHub Pages deploys the root of main, but visitors to https://muckorganics.com/ are served through Cloudflare from a separate copy of this repository. Update that copy after merging.
 Keep CNAME, canonical metadata, robots.txt and sitemap.xml consistent.
 Use a pull request, wait for Site checks to pass, then merge. Main should block
 force pushes and deletion, and require the Site checks job. No second-person
