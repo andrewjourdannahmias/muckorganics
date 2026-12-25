@@ -40,3 +40,7 @@ and contact controls. Automated checks do not validate external websites or inbo
 Domain renewal, DNS and HTTPS settings require separate verification.
 
 The existing LICENSE file governs use of this repository. The fonts in `fonts/` (Rubik, Public Sans, Instrument Serif and IBM Plex Mono) are third-party and keep their own SIL Open Font License 1.1; license texts are in `fonts/licenses/`. They are self-hosted, so visitors' browsers send no requests to Google.
+
+## Protecting unpublished work
+
+See the [rights notice](LICENSE) for reuse and attribution terms. Keep unpublished plans, pricing, partner negotiations and other confidential details out of website files, commit history, issues and pull requests. Use access-controlled storage and agree on confidentiality terms before sharing sensitive details. A copyright notice does not make public information confidential.
